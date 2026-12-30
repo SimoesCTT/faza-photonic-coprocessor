@@ -28,8 +28,10 @@ jobs:
         with:
           files: "faza1-*.zip\nlayout/faza1.gds\nresults/benchmarks.json"
           body: |
-            Faza-1 photonic analog coprocessor, v1.0.0. Classical light-phase
+            Faza-1 photonic analog coprocessor. Classical light-phase
             computation: MZI mesh matvec, resonator settling linear solver,
             phase-settling MaxCut. No qubits, no entanglement claim.
             Simulation + gdsfactory layout study; not fabricated.
-            See README for simulated numbers and honest limits.
+            v1.1.0 adds group-delay (kappa_t) pre-compensation: simulated
+            32x32 matvec error at 10 GHz detuning 51.8% -> 5.5% (random
+            phase-error floor); see README for model and honest limits.
