@@ -1,0 +1,61 @@
+{
+  "mzi_mesh_8": {
+    "unitarity_err": 1.2468085231180417e-15,
+    "matvec_rel_err_phase_err_0.01rad": 0.02292719882148977,
+    "mzi_count": 28,
+    "optical_depth_layers": 8
+  },
+  "mzi_mesh_16": {
+    "unitarity_err": 2.16456643991058e-15,
+    "matvec_rel_err_phase_err_0.01rad": 0.036141393962833,
+    "mzi_count": 120,
+    "optical_depth_layers": 16
+  },
+  "mzi_mesh_32": {
+    "unitarity_err": 4.888944544036517e-15,
+    "matvec_rel_err_phase_err_0.01rad": 0.05713873619182507,
+    "mzi_count": 496,
+    "optical_depth_layers": 32
+  },
+  "digital_matvec_32_us": 1.11714149988984,
+  "photonic_propagation_32_ns_model": 0.0448,
+  "settle_solve_8": {
+    "residual": 6.260451070176086e-13,
+    "err_vs_digital": 7.491871701745225e-14,
+    "settle_steps_recorded": 9,
+    "digital_solve_us": 4.3127250000907225
+  },
+  "settle_solve_16": {
+    "residual": 1.469552808834089e-14,
+    "err_vs_digital": 9.275871394716475e-16,
+    "settle_steps_recorded": 6,
+    "digital_solve_us": 5.478775001392933
+  },
+  "settle_solve_32": {
+    "residual": 3.631707296836916e-15,
+    "err_vs_digital": 1.0031372239181043e-16,
+    "settle_steps_recorded": 4,
+    "digital_solve_us": 9.197099998345948
+  },
+  "maxcut_10": {
+    "phase_settle_cut": 9.892374520494897,
+    "brute_optimum": 9.892374520494897,
+    "ratio": 1.0
+  },
+  "maxcut_14": {
+    "phase_settle_cut": 15.483756098475912,
+    "brute_optimum": 15.483756098475912,
+    "ratio": 1.0
+  },
+  "layout": {
+    "gds": "layout/faza1.gds",
+    "polygons": 562,
+    "zero_area_polygons": 0,
+    "bbox_um": [
+      -20.0,
+      -27.875,
+      2380.0,
+      650.0
+    ]
+  }
+}
