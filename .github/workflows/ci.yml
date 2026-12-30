@@ -1,0 +1,35 @@
+name: CI
+on: [push, pull_request]
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install gdsfactory pytest numpy
+      - run: python src/faza.py
+      - run: pytest -q
+      - uses: actions/upload-artifact@v4
+        with: {name: faza1, path: "layout/faza1.gds\nresults/"}
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install gdsfactory pytest numpy
+      - run: python src/faza.py && pytest -q
+      - run: zip -r faza1-${{ github.ref_name }}.zip layout results src tests README.md LICENSE
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: "faza1-*.zip\nlayout/faza1.gds\nresults/benchmarks.json"
+          body: |
+            Faza-1 photonic analog coprocessor, v1.0.0. Classical light-phase
+            computation: MZI mesh matvec, resonator settling linear solver,
+            phase-settling MaxCut. No qubits, no entanglement claim.
+            Simulation + gdsfactory layout study; not fabricated.
+            See README for simulated numbers and honest limits.
